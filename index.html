@@ -587,6 +587,73 @@ button, input, textarea { font: inherit; }
 
 /* 单文件视图切换 */
 .page-view[hidden]{display:none !important;}
+
+/* ---------------- 手机端排版精细优化 ---------------- */
+@media (max-width: 640px) {
+  /* 首屏：装饰圆盘弱化并下移，避免压住正文；标语单行 */
+  .hero { min-height: 620px; }
+  .hero-copy { padding: 44px 0 52px; }
+  .hero-wheel-main {
+    width: 220px !important; height: 220px !important;
+    right: -52px !important; top: 36% !important; opacity: .13 !important;
+  }
+  .hero-glow-a { width: 320px; height: 320px; right: -130px; top: 70px; opacity: .45; }
+  .hero-glow-b { display: none; }
+  .eyebrow { font-size: 8px !important; letter-spacing: .5px !important; white-space: nowrap !important; gap: 6px; }
+  .eyebrow span { flex-shrink: 0; }
+  .hero h1 { font-size: 32px !important; letter-spacing: -.8px !important; line-height: 1.26 !important; }
+  .hero-lead { font-size: 13.5px !important; line-height: 1.85 !important; color: var(--ink) !important; }
+  .hero-actions { gap: 10px; margin-top: 30px !important; }
+  .hero-actions .btn { min-height: 46px; padding: 12px 20px; }
+  .hero-stats { margin-top: 40px !important; padding-top: 22px !important; gap: 16px !important; }
+  .stat strong { font-size: 28px !important; }
+  .stat span { font-size: 9.5px !important; }
+
+  /* 导航菜单：加大触摸区域，语言按钮居中紧凑 */
+  .site-header { height: 60px !important; }
+  .main-nav { top: 60px !important; padding: 6px 20px 18px !important; box-shadow: 0 16px 30px rgba(18,49,92,.14) !important; }
+  .main-nav a { min-height: 46px; display: flex; align-items: center; font-size: 15px !important; padding: 8px 0 !important; }
+  .main-nav .lang-switch { margin: 10px auto 0 !important; width: auto !important; }
+  .lang-btn { padding: 8px 20px !important; font-size: 12px !important; }
+  .nav-toggle { width: 42px; height: 42px; display: grid; place-items: center; }
+
+  /* 内页头部与通用区块：收紧留白，标题适配 */
+  .page-hero { padding: 108px 0 46px !important; }
+  .page-hero h1 { font-size: 30px !important; }
+  .page-hero > .container > p { font-size: 13.5px !important; line-height: 1.8 !important; }
+  .crumb { font-size: 11px !important; margin-bottom: 16px !important; }
+  .section { padding: 54px 0 !important; }
+  .section-title { font-size: 24px !important; line-height: 1.35 !important; }
+  .section-desc, .section-head p { font-size: 13px !important; line-height: 1.8 !important; }
+  .section-tag { font-size: 10px !important; letter-spacing: 1.4px !important; }
+
+  /* 卡片：紧凑内边距，字号适配 */
+  .site-nav-grid, .product-grid, .cap-grid, .cap-features, .field-grid { gap: 12px !important; }
+  .site-nav-card, .product-card, .cap-card { padding: 22px 20px !important; }
+  .site-nav-card h3, .product-card h3, .cap-card h3 { font-size: 17px !important; }
+  .site-nav-card p, .product-card p, .cap-card p { font-size: 12.5px !important; line-height: 1.75 !important; }
+  .p-meta span { font-size: 9.5px !important; }
+
+  /* 联系信息：长地址允许断行，图标对齐 */
+  .contact-item { align-items: flex-start !important; }
+  .contact-item > div { min-width: 0; }
+  .contact-item > div > span { word-break: break-all; }
+  .ci-icon { width: 40px; height: 40px; }
+  .contact-form-wrap { padding: 22px 18px !important; }
+  .contact-form input, .contact-form textarea, .contact-form button { font-size: 16px; }
+
+  /* 页脚 */
+  .footer-top { padding-top: 42px !important; gap: 30px !important; }
+}
+
+/* 超小屏兜底：避免标语与标题溢出 */
+@media (max-width: 360px) {
+  .eyebrow { font-size: 7px !important; }
+  .hero h1 { font-size: 28px !important; }
+  .hero-actions .btn { flex: 1 1 100%; }
+  .hero-stats { gap: 8px !important; }
+}
+
 </style>
 </head>
 <body><header class="site-header" id="siteHeader">
